@@ -1,0 +1,28 @@
+/* Brand colors and the mark on top of mdBook's own themes. */
+.light,
+.rust {
+  --links: rgb(2 132 199);
+  --sidebar-active: rgb(2 132 199);
+}
+
+.navy,
+.coal,
+.ayu {
+  --links: rgb(125 211 252);
+  --sidebar-active: rgb(94 234 212);
+}
+
+.menu-title::before {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: .4em;
+  background: url('perseid-mark.svg') center / contain no-repeat;
+  vertical-align: -.2em;
+}
+
+.version-picker {
+  margin: 0 .5rem;
+  font: inherit;
+}

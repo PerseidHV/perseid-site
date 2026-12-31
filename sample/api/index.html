@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perseid API reference</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .api-header {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: .5rem 1rem;
+      background: rgb(8 24 36);
+      color: rgb(224 242 254);
+      font: 15px system-ui, sans-serif;
+    }
+
+    .api-header a {
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <header class="api-header" data-version-picker>
+    <a href="../guide/index.html">User guide</a>
+  </header>
+  <!-- Redoc 2.5.4, vendored: no CDN and no telemetry, so the page also works in the offline copy. -->
+  <redoc spec-url="openapi.json"></redoc>
+  <script src="redoc.standalone.js"></script>
+  <script src="/docs/version-picker.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block content %}
+{# build/versions.json is written by `just versions-file` before Zola runs, newest first. #}
+{% set versions = load_data(path="build/versions.json") %}
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+<table class="versions">
+  <thead><tr><th>Version</th><th>User guide</th><th>API reference</th></tr></thead>
+  <tbody>
+    {% for version in versions %}
+    <tr>
+      <td>{{ version }}{% if loop.first %} <span class="tag">latest</span>{% endif %}</td>
+      <td><a href="/docs/{{ version }}/guide/">Guide</a></td>
+      <td><a href="/docs/{{ version }}/api/">API</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

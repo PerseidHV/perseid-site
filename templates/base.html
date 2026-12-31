@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">Perseid</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/blog/">Blog</a>
+      <a href="/download/">Download</a>
+    </nav>
+  </header>
+  {% block hero %}{% endblock %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Perseid is free software under the <a href="/license/">AGPL-3.0</a>.</p>
+  </footer>
+</body>
+</html>
