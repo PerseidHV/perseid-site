@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero">
+  <img src="/logo.svg" alt="" width="72" height="72">
+  <h1>{{ section.title }}</h1>
+  <p>{{ config.description }}</p>
+  <p><a class="button" href="/download/">Download</a> <a class="button secondary" href="/docs/">Read the docs</a></p>
+</section>
+{% endblock %}
+{% block content %}
+{{ section.content | safe }}
+{% endblock %}

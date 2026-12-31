@@ -1,0 +1,65 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Perseid API",
+    "version": "sample",
+    "description": "A hand-written sample. The real document is the one the controller serves at /v1/openapi.json."
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {"type": "apiKey", "in": "header", "name": "Authorization"}
+    },
+    "schemas": {
+      "Instance": {
+        "type": "object",
+        "required": ["id", "name", "state"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "name": {"type": "string", "example": "web-1"},
+          "state": {"type": "string", "enum": ["running", "stopped"]}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {"message": {"type": "string"}}
+      }
+    }
+  },
+  "security": [{"apiKey": []}],
+  "paths": {
+    "/v1/instances": {
+      "get": {
+        "summary": "List Instances",
+        "tags": ["Instances"],
+        "responses": {
+          "200": {
+            "description": "Every Instance the key can see.",
+            "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Instance"}}}}
+          },
+          "401": {
+            "description": "The key is missing, expired or wrong.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}": {
+      "get": {
+        "summary": "Get one Instance",
+        "tags": ["Instances"],
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+        "responses": {
+          "200": {
+            "description": "The Instance.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Instance"}}}
+          },
+          "404": {
+            "description": "No such Instance.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+name: site
+
+# A pull request builds the site and checks its links. A push to main builds it and deploys it to Cloudflare Pages as the
+# live site. Run by hand on another branch, it deploys a preview of that branch.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer run of the same ref replaces the older one: its commit contains the older one's.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install the tools
+        run: ci/install-tools.sh
+      - name: Build
+        run: just build
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_name }}
+        run: just deploy "$BRANCH"

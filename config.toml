@@ -1,0 +1,10 @@
+base_url = "https://perseid.pages.dev"
+title = "Perseid"
+description = "Virtual machines and containers for the home lab, on the Linux you already run."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+
+[slugify]
+# Keep the dots of a version in its page path: /releases/2027.1.0/.
+paths = "safe"
