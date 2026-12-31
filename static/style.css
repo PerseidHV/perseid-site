@@ -50,7 +50,7 @@ a {
 }
 
 .hero {
-  padding: 5rem 1.5rem;
+  padding: 5rem 1.5rem 0;
   background: url('starfield.svg') center / cover, var(--night);
   color: rgb(224 242 254);
   text-align: center;
@@ -58,7 +58,7 @@ a {
 
 .hero h1 {
   margin: .5rem 0;
-  font-size: 3rem;
+  font-size: clamp(2rem, 5vw, 3rem);
 }
 
 .button {
@@ -82,6 +82,53 @@ main {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2rem 1.5rem;
+}
+
+.hero-shot {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin: 3rem auto -8rem;
+  border-radius: .75rem;
+  box-shadow: 0 24px 64px -16px rgb(0 0 0 / .6);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+  align-items: center;
+  margin: 4rem 0;
+}
+
+.showcase:nth-of-type(odd) div {
+  order: 1;
+}
+
+.showcase img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / .3);
+}
+
+.showcase.lead {
+  display: block;
+  max-width: 40rem;
+  margin: 10rem auto 4rem;
+  text-align: center;
+}
+
+.showcase p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.features-title {
+  margin-top: 5rem;
+  text-align: center;
 }
 
 .features {

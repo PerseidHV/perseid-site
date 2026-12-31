@@ -3,7 +3,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # shortcut: every version is built from sample/ until a release ships a docs tarball; then unpack those instead.
-versions := "2027.0.1 2027.1.0"
+versions := "2027.1.0"
 project := "perseid"
 wrangler := "wrangler@4.177.0"
 
@@ -34,7 +34,7 @@ docs:
 
 # Build one version's guide and API reference into dist/docs/<v>/, the layout a release's docs tarball will have.
 version v:
-    MDBOOK_BOOK__TITLE="Perseid {{ v }} (sample)" mdbook build sample/guide --dest-dir "$PWD/dist/docs/{{ v }}/guide"
+    MDBOOK_BOOK__TITLE="Perseid {{ v }}" mdbook build sample/guide --dest-dir "$PWD/dist/docs/{{ v }}/guide"
     mkdir -p "dist/docs/{{ v }}"
     cp -R sample/api "dist/docs/{{ v }}/api"
 

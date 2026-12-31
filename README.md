@@ -17,9 +17,14 @@ Path                     | What                              | Source
 `/docs/latest/...`       | The newest version                | `_redirects` rewrite
 
 The guide and the API reference are written in the hypervisor repository and
-published here for each release. Until a release ships them, every version is
-built from `sample/`, which has the layout a release's docs will have. The
-versions are listed in the `Justfile`.
+published here for each release. Until a release ships them, they are built
+from `sample/`, which has the layout a release's docs will have: a preview of
+the guide, written from the hypervisor repository's `docs/install.md` and
+`docs/proxmox-import.md`, and the controller's real `openapi.json` (copied from
+`crates/api/openapi.json`). The versions are listed in the `Justfile`.
+
+The screenshots in `static/screens/` come from hypervisor pull requests #1515,
+#1517, #1448 and #1583.
 
 Crate docs are not published: run `cargo doc --no-deps --workspace --open` in a
 checkout of the source.

@@ -2,11 +2,25 @@
 {% block hero %}
 <section class="hero">
   <img src="/logo.svg" alt="" width="72" height="72">
-  <h1>{{ section.title }}</h1>
+  <h1>{{ section.extra.tagline }}</h1>
   <p>{{ config.description }}</p>
   <p><a class="button" href="/download/">Download</a> <a class="button secondary" href="/docs/">Read the docs</a></p>
+  <img class="hero-shot" src="/{{ section.extra.showcase[0].image }}" alt="{{ section.extra.showcase[0].alt }}" width="1400" height="950">
 </section>
 {% endblock %}
 {% block content %}
+{# The first item's screenshot is the hero's, so its section shows only the words. #}
+{% for item in section.extra.showcase %}
+<section class="showcase{% if loop.first %} lead{% endif %}">
+  <div>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.text }}</p>
+  </div>
+  {% if not loop.first %}<img src="/{{ item.image }}" alt="{{ item.alt }}" loading="lazy">{% endif %}
+</section>
+{% endfor %}
+<h2 class="features-title">And more</h2>
+<div class="features">
 {{ section.content | safe }}
+</div>
 {% endblock %}

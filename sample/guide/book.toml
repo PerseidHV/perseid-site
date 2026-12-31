@@ -1,6 +1,6 @@
 [book]
 # `just version` sets the title of each built version.
-title = "Perseid (sample)"
+title = "Perseid"
 language = "en"
 
 [output.html]
