@@ -7,26 +7,14 @@ Bridged network.
 
 ## Make a bridge
 
-A Bridged network rides a bridge on each host. On a host with one network
-card, the host's own address must move to the bridge first. Perseid does that
-with **Create bridge**, on hosts that use ifupdown or netplan. For now it is an
-API call; the button in **Networking** follows.
+A Bridged network uses a bridge on each host. On a host with one network card,
+the host's own address must move to the bridge first. Perseid's **Create
+bridge** does this on hosts that use ifupdown or netplan. It keeps the host's
+address, and if the host cannot reach the controller afterwards, it puts the
+old settings back on its own within 2 minutes.
 
-```sh
-# What it would make:
-curl -H "Authorization: Bearer $PERSEID_KEY" \
-  "https://<controller>:8647/v1/hosts/<host id>/bridge?interface=ens18"
-# Make it:
-curl -X POST -H "Authorization: Bearer $PERSEID_KEY" -H "Content-Type: application/json" \
-  -d '{"interface": "ens18", "network_name": "LAN", "network_default": true}' \
-  "https://<controller>:8647/v1/hosts/<host id>/bridge"
-```
-
-- The bridge takes the card's MAC address and DHCP identity, so the host keeps
-  its address.
-- The host checks the bridge and waits for the controller to reach it again. If
-  either fails within 2 minutes, it puts its old network settings back on its
-  own.
+For now, Create bridge is an API call (see the [API reference](../api/index.html));
+the button in **Networking** follows.
 
 > [!WARNING]
 > Create bridge refuses hosts managed by NetworkManager, and DHCP setups whose

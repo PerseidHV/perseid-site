@@ -3,5 +3,5 @@ title = "Release notes"
 sort_by = "date"
 +++
 
-No release yet. The first, 2027.1.0, is in preparation; its notes will be
-here when it ships.
+Perseid has not been released yet. The notes for the first release, 2027.1.0,
+will appear here when it ships.

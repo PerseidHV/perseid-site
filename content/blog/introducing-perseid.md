@@ -7,16 +7,14 @@ description = "Virtual machines and containers for the home lab, on the Linux yo
 Perseid manages KVM virtual machines and Docker or Podman containers from one
 web interface, for home labs and small offices.
 
-It takes a different path from the usual home lab hypervisors:
-
 - **It installs on your own Linux.** Perseid is a few packages on Ubuntu or
-  Debian, not an operating system you have to adopt. Upgrading the host stays
-  in your hands.
+  Debian, not an operating system you have to adopt. You keep upgrading the
+  host yourself.
 - **Machines stay standard.** Every virtual machine is a libvirt domain with
   qcow2 disks, so it moves to and from any other KVM host.
 - **Hosts are loosely coupled.** One controller talks to a small agent on each
-  host. There is no cluster file system and no quorum to keep, so a host can be
-  powered off for weeks without upsetting the rest.
+  host. There is no cluster file system and no quorum to keep, so the other
+  hosts keep running while one is off.
 
-The first release, 2027.1.0, is in preparation. Until then, the
-[documentation](/docs/) shows what it does and how it installs.
+The first release, 2027.1.0, is in preparation. The
+[documentation](/docs/) shows how it installs and what it does.

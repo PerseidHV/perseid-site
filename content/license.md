@@ -1,5 +1,5 @@
 +++
-title = "Licence"
+title = "License"
 +++
 
 Perseid is free software, licensed under the

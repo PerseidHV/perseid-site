@@ -5,9 +5,6 @@ controller's host.
 
 {{#include snippets/who-can-sign-in.md}}
 
-A refused sign in never says which rule failed. Repeated failures from one
-address slow that address down.
-
 ## Add and remove a user
 
 ```sh
@@ -15,7 +12,7 @@ sudo usermod -aG libvirt <user>     # give access
 sudo gpasswd -d <user> libvirt      # take it away
 ```
 
-The group is checked at each sign in, so a change applies from the next one.
+A change applies from the user's next sign-in.
 
 ## Two-factor login
 

@@ -23,7 +23,7 @@ image = "screens/backups.png"
 alt = "The Schedules tab of Settings: an hourly snapshot schedule, a nightly backup schedule, and the last backup run with its restore buttons."
 
 [[extra.showcase]]
-title = "A console for everything"
+title = "Consoles in the browser"
 text = "VNC and SPICE with a shared clipboard, the serial console, a shell in any container and a shell on the host, all in the browser."
 image = "screens/stack-shell.png"
 alt = "A Stack's Shell tab: a terminal connected to a container."
@@ -32,46 +32,47 @@ alt = "A Stack's Shell tab: a terminal connected to a container."
 ### Standard KVM machines
 
 Machines are libvirt domains with qcow2 disks, so they move to and from any
-other KVM host. Nothing is locked in.
+other KVM host.
 
-### On the Linux you already run
+### Runs on Ubuntu and Debian
 
-A few packages on Ubuntu or Debian, not an appliance operating system.
-Operating system upgrades stay yours.
+Perseid is a few packages on your own Ubuntu or Debian host, not an appliance
+operating system. You upgrade the host the way you always have.
 
 ### Loosely coupled hosts
 
-One controller and a small agent on each host, linked by mutual TLS. Pair a
-host with a one-time code, and power one down for weeks without upsetting the
-rest.
+One controller and a small agent on each host. Pair a host with a one-time
+code, and switch one off for weeks while the others keep running.
 
 ### Templates and cloud-init
 
 Make Instances from templates with full or linked clones, and set the size,
-network and SSH keys as you go. Ubuntu, Debian and Fedora cloud images are a
-click away in the Marketplace.
+network and SSH keys as you go. Ubuntu, Debian and Fedora cloud images are in
+the Marketplace.
 
-### Bring your machines
+### Import
 
 Import disk images, and virtual machines from Proxmox: Perseid reads the
 machine's config and shows what it changed and what it left out.
 
-### Networks your way
+### Networking
 
 Put Instances on your LAN, with or without a VLAN tag, or on a private network
-with Perseid's own DHCP and DNS. Rate-limit a card or filter its traffic.
+with Perseid's own DHCP and DNS. Limit a network card's rate or filter its
+traffic.
 
-### Know what is going on
+### Monitoring and alerts
 
 Live charts for the last hour, 30 days of availability for every Instance and
 host, and events sent to a webhook, chat, email, Alertmanager or PagerDuty.
 Prometheus can scrape the controller.
 
-### Yours to style
+### Themes
 
-Built-in themes, your own colours, and a stylesheet of your own on top.
+Built-in themes, your own colors, and a stylesheet of your own on top.
 
-### Secure by default
+### Sign-in and API keys
 
 Sign in as a user of the host, add an authenticator app for two-factor login,
-and give programs API keys of their own. Everything is HTTPS.
+and give programs API keys of their own. The web interface is served over
+HTTPS.

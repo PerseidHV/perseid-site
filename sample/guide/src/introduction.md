@@ -9,10 +9,10 @@ have, and manages them from one web interface.
 
 ## How it fits together
 
-- The **controller** holds all configuration, serves the web interface and the
-  API, and sends commands to the agents. You run one.
+- The **controller** holds the configuration and serves the web interface and
+  the API. You run one.
 - An **agent** runs on each **host** and carries out the controller's commands
-  there. It knows nothing about the rest of the cluster.
+  there.
 - An **Instance** is one workload: a KVM virtual machine, or a **Stack** of
   containers described by a compose file and run by Docker or Podman.
 - A **Network** is what an Instance's network card joins: your own LAN
@@ -20,9 +20,6 @@ have, and manages them from one web interface.
 - A **Storage** is where disks and ISO images are kept: a folder, an NFS or CIFS
   share, a ZFS dataset or an LVM volume group.
 
-The controller dials each agent over mutual TLS; agents never dial back. Each
-host keeps working when another one is down, and you can switch a host off for
-weeks without upsetting the rest.
-
-Virtual machines are standard libvirt domains with qcow2 disks, so they move to
-and from any other KVM host.
+Each host keeps working when another one is down. Virtual machines are
+standard libvirt domains with qcow2 disks, so they move to and from any other
+KVM host.
