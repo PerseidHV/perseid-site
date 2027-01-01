@@ -1,5 +1,5 @@
 +++
-title = "Perseid"
+title = "Perseid HV"
 
 [extra]
 tagline = "The modern hypervisor for virtual machines and apps."
@@ -131,11 +131,11 @@ your scripts and integrations.
 
 <section class="matrix">
 
-## How Perseid compares
+## How Perseid HV compares
 
 <div class="matrix">
 <table>
-<thead><tr><th scope="col">Feature</th><th scope="col">Perseid</th><th scope="col">Proxmox VE</th><th scope="col">XCP-ng</th><th scope="col">Incus</th><th scope="col">VMware vSphere</th></tr></thead>
+<thead><tr><th scope="col">Feature</th><th scope="col">Perseid HV</th><th scope="col">Proxmox VE</th><th scope="col">XCP-ng</th><th scope="col">Incus</th><th scope="col">VMware vSphere</th></tr></thead>
 <tbody>
 <tr><th scope="row">Free and open source</th><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">✗</span></td></tr>
 <tr><th scope="row">Virtual machines</th><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>

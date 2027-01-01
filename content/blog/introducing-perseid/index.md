@@ -1,5 +1,5 @@
 +++
-title = "Introducing Perseid"
+title = "Introducing Perseid HV"
 date = 2027-01-01
 description = "A free, open-source hypervisor that runs virtual machines and Docker Compose stacks side by side, on one server or many."
 
@@ -7,7 +7,7 @@ description = "A free, open-source hypervisor that runs virtual machines and Doc
 image = "overview.png"
 +++
 
-Perseid is a new hypervisor for home labs, small offices and small businesses.
+Perseid HV is a new hypervisor for home labs, small offices and small businesses.
 It runs virtual machines and Docker Compose stacks side by side, on one server
 or many, and you manage all of it from one web interface. Perseid is free and
 open source under the AGPL-3.0.

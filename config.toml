@@ -1,5 +1,5 @@
 base_url = "https://perseidhv.org"
-title = "Perseid"
+title = "Perseid HV"
 description = "Run virtual machines and Docker apps side by side, on one server or many, from a single pane of glass. Free and open source, on the Linux you already run."
 default_language = "en"
 compile_sass = false

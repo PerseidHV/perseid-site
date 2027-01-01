@@ -58,7 +58,7 @@ version v ref:
     cp docs-theme/perseid.css "${book}/"
     cp docs-theme/perseid-mark.svg "${book}/src/"
     cp -R docs-theme/theme "${book}/"
-    MDBOOK_BOOK__TITLE="Perseid {{ v }}" MDBOOK_OUTPUT__HTML__ADDITIONAL_CSS='["perseid.css"]' \
+    MDBOOK_BOOK__TITLE="Perseid HV {{ v }}" MDBOOK_OUTPUT__HTML__ADDITIONAL_CSS='["perseid.css"]' \
       mdbook build "${book}" --dest-dir "${PWD}/dist/docs/{{ v }}/guide"
     mkdir -p "dist/docs/{{ v }}/api"
     cp docs-theme/api/* "${src}/crates/api/openapi.json" "dist/docs/{{ v }}/api/"
