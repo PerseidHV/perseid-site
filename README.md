@@ -42,8 +42,8 @@ and [just](https://just.systems), for example with
 `brew install zola mdbook lychee just`. CI pins their versions in
 `ci/install-tools.sh`.
 
-Cloning the hypervisor repository needs `FORGE_TOKEN`, a Forgejo token that can
-read it. To build the docs from a local checkout instead, for example a branch
+The hypervisor repository is private on Forgejo for now, so cloning it needs
+`FORGE_TOKEN`, a Forgejo token that can read it. To build the docs from a local checkout instead, for example a branch
 that is not merged yet, set `HYPERVISOR_SRC` to the checkout's path.
 
 ```sh
@@ -55,12 +55,14 @@ zola serve    # the Zola pages only, reloaded as you edit
 
 ## Deploy
 
-`.forgejo/workflows/site.yml` builds every pull request. A push to `main`
+`.github/workflows/site.yml` builds every pull request. A push to `main`
 deploys the live site; running the workflow by hand on another branch deploys a
 preview of it. A daily run rebuilds the site while a version's docs follow
 hypervisor's `main`. The workflow needs three repository secrets:
 
-*   `FORGE_TOKEN`: a Forgejo token that can read the hypervisor repository.
+*   `FORGE_TOKEN`: a Forgejo token with only the `read:repository` scope, to
+    clone the hypervisor repository. It goes away when that repository is
+    public.
 
 *   `CLOUDFLARE_API_TOKEN`: an API token with the **Cloudflare Pages: Edit**
     permission on the account.

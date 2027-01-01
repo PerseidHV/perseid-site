@@ -10,8 +10,13 @@ on:
     branches: [main]
   workflow_dispatch:
   # shortcut: a daily rebuild while a version's docs follow hypervisor's main; drop it once every version is a tag.
+  # GitHub turns a schedule off after 60 days without a commit to the repository.
   schedule:
     - cron: "30 5 * * *"
+
+# The job only reads the repository; deploying uses the Cloudflare token.
+permissions:
+  contents: read
 
 # A newer run of the same ref replaces the older one: its commit contains the older one's.
 concurrency:
