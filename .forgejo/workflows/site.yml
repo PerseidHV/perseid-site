@@ -2,12 +2,16 @@ name: site
 
 # Every run builds the site and checks its links, then deploys it to Cloudflare Pages. A push to main is the live site.
 # A pull request from this repository, or a run by hand on another branch, is a preview at
-# https://<branch>.perseid.pages.dev, updated on each push. A pull request from a fork gets no secrets, so it only builds.
+# https://<branch>.perseid.pages.dev, updated on each push. The docs come from the hypervisor repository, which is
+# private, so a pull request from a fork (no secrets) cannot build.
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+  # shortcut: a daily rebuild while a version's docs follow hypervisor's main; drop it once every version is a tag.
+  schedule:
+    - cron: "30 5 * * *"
 
 # A newer run of the same ref replaces the older one: its commit contains the older one's.
 concurrency:
@@ -24,6 +28,8 @@ jobs:
       - name: Install the tools
         run: ci/install-tools.sh
       - name: Build
+        env:
+          FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
         run: just build
       - name: Deploy
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

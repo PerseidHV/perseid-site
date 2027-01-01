@@ -1,7 +1,0 @@
-[book]
-# `just version` sets the title of each built version.
-title = "Perseid"
-language = "en"
-
-[output.html]
-additional-css = ["perseid.css"]

@@ -16,12 +16,12 @@ Path                     | What                              | Source
 `/docs/<version>/api/`   | API reference from OpenAPI        | Redoc
 `/docs/latest/...`       | The newest version                | `_redirects` rewrite
 
-The guide and the API reference are written in the hypervisor repository and
-published here for each release. Until a release ships them, they are built
-from `sample/`, which has the layout a release's docs will have: a preview of
-the guide, written from the hypervisor repository's `docs/install.md` and
-`docs/proxmox-import.md`, and the controller's real `openapi.json` (copied from
-`crates/api/openapi.json`). The versions are listed in the `Justfile`.
+The guide and the API reference live in the hypervisor repository, next to the
+code they describe: the guide is the mdBook in `docs/user/`, the reference is
+`crates/api/openapi.json`. For each version, `just version` clones that
+repository at the version's git ref (normally its release tag) and builds both
+with the site's look from `docs-theme/`. The versions and their refs are listed
+in the `Justfile`. Release notes and the blog belong to the site and stay here.
 
 The screenshots in `static/screens/` come from hypervisor pull requests #1515,
 #1517, #1448 and #1583.
@@ -42,8 +42,13 @@ and [just](https://just.systems), for example with
 `brew install zola mdbook lychee just`. CI pins their versions in
 `ci/install-tools.sh`.
 
+Cloning the hypervisor repository needs `FORGE_TOKEN`, a Forgejo token that can
+read it. To build the docs from a local checkout instead, for example a branch
+that is not merged yet, set `HYPERVISOR_SRC` to the checkout's path.
+
 ```sh
 just build    # dist/: the site and every version, links checked
+HYPERVISOR_SRC=../hypervisor just build   # the docs from a local checkout
 just serve    # build, then serve dist/ as Cloudflare Pages does (needs Node)
 zola serve    # the Zola pages only, reloaded as you edit
 ```
@@ -52,7 +57,10 @@ zola serve    # the Zola pages only, reloaded as you edit
 
 `.forgejo/workflows/site.yml` builds every pull request. A push to `main`
 deploys the live site; running the workflow by hand on another branch deploys a
-preview of it. Deploying needs two repository secrets:
+preview of it. A daily run rebuilds the site while a version's docs follow
+hypervisor's `main`. The workflow needs three repository secrets:
+
+*   `FORGE_TOKEN`: a Forgejo token that can read the hypervisor repository.
 
 *   `CLOUDFLARE_API_TOKEN`: an API token with the **Cloudflare Pages: Edit**
     permission on the account.
@@ -60,7 +68,7 @@ preview of it. Deploying needs two repository secrets:
 
 ## Third-party files
 
-*   `sample/api/redoc.standalone.js` is [Redoc](https://github.com/Redocly/redoc)
+*   `docs-theme/api/redoc.standalone.js` is [Redoc](https://github.com/Redocly/redoc)
     2.5.4 (MIT, see the `LICENSE.txt` beside it), vendored so that the API
     reference needs no CDN. Redoc 3 is not used: it sends telemetry by default
     and loads its icons from a CDN.
