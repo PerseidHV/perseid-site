@@ -76,3 +76,11 @@ hypervisor's `main`. The workflow needs three repository secrets:
     and loads its icons from a CDN.
 *   The mark and the starfield in `static/` are drawn from
     `crates/ui/src/brand.rs` in the hypervisor repository.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go to
+[SECURITY.md](SECURITY.md); for help, see [SUPPORT.md](SUPPORT.md). The three
+files are copies of the PerseidHV organization's defaults in
+[PerseidHV/.github](https://github.com/PerseidHV/.github); change them there
+first.
