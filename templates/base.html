@@ -7,7 +7,7 @@
   <meta name="description" content="{{ config.description }}">
   {% if current_url %}<link rel="canonical" href="{{ current_url | safe }}">{% endif %}
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?h={{ get_hash(path="static/style.css", sha_type=256, base64=false) | truncate(length=12, end="") }}">
 </head>
 <body>
   <header class="site-header">
