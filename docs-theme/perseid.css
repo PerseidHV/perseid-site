@@ -1,15 +1,67 @@
-/* Brand colors and the mark on top of mdBook's own themes. */
-.light,
-.rust {
-  --links: rgb(2 132 199);
-  --sidebar-active: rgb(2 132 199);
+/* The website's look on top of mdBook's themes. Colors match static/style.css; the light theme is the site's own. */
+:root {
+  --perseid-night: rgb(8 24 36);
+  --perseid-accent-from: rgb(125 211 252);
+  --perseid-accent-to: rgb(94 234 212);
+  --perseid-line: rgb(226 232 240);
+  --perseid-header-fg: rgb(224 242 254);
 }
 
-.navy,
-.coal,
-.ayu {
-  --links: rgb(125 211 252);
-  --sidebar-active: rgb(94 234 212);
+html {
+  font-family: system-ui, sans-serif;
+}
+
+/* Every theme: the sidebar is the site's night blue, like its header. */
+html.light,
+html.rust,
+html.navy,
+html.coal,
+html.ayu {
+  --sidebar-bg: var(--perseid-night);
+  --sidebar-fg: rgb(186 209 226);
+  --sidebar-non-existant: rgb(100 116 139);
+  --sidebar-active: var(--perseid-accent-to);
+  --sidebar-spacer: rgb(30 48 64);
+  --sidebar-header-border-color: var(--perseid-accent-to);
+  --scrollbar: rgb(71 85 105);
+}
+
+html.light,
+html.rust {
+  --bg: rgb(255 255 255);
+  --fg: rgb(20 27 45);
+  --links: rgb(2 132 199);
+  --inline-code-color: rgb(15 42 58);
+  --quote-bg: rgb(240 249 255);
+  --quote-border: rgb(186 230 253);
+  --table-border-color: var(--perseid-line);
+  --table-header-bg: rgb(240 249 255);
+  --table-alternate-bg: rgb(248 250 252);
+  --searchbar-border-color: var(--perseid-line);
+}
+
+html.navy,
+html.coal,
+html.ayu {
+  --bg: rgb(11 30 44);
+  --links: var(--perseid-accent-from);
+  --sidebar-bg: rgb(5 16 25);
+}
+
+/* The top bar is the site's header: night blue, light icons. */
+#mdbook-menu-bar,
+#mdbook-menu-bar.bordered {
+  border-bottom: 0;
+  background: var(--perseid-night);
+}
+
+#mdbook-menu-bar .icon-button,
+#mdbook-menu-bar .menu-title {
+  color: var(--perseid-header-fg);
+}
+
+.menu-title {
+  font-weight: 700;
 }
 
 .menu-title::before {
@@ -22,7 +74,69 @@
   vertical-align: -.2em;
 }
 
+#mdbook-menu-bar .right-buttons {
+  display: flex;
+  align-items: center;
+}
+
+/* The sidebar's drag handle is dark too, so no white strip runs beside the sidebar. */
+#mdbook-sidebar-resize-handle {
+  background: var(--sidebar-bg);
+}
+
+/* The site's own pages, beside the version picker; the website's script adds both. */
+.site-links {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.site-links a {
+  color: var(--perseid-header-fg);
+  text-decoration: none;
+}
+
+.site-links a:hover {
+  color: var(--perseid-accent-from);
+}
+
+@media (max-width: 52rem) {
+  .site-links {
+    display: none;
+  }
+}
+
 .version-picker {
   margin: 0 .5rem;
+  padding: .15rem .4rem;
+  border: 1px solid rgb(71 85 105);
+  border-radius: .35rem;
+  background: rgb(15 35 50);
+  color: var(--perseid-header-fg);
   font: inherit;
+  font-size: 1.4rem;
+}
+
+/* Headings get the accent bar of the site's posts. */
+.content h1 {
+  line-height: 1.2;
+}
+
+.content h2::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: .6rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--perseid-accent-from), var(--perseid-accent-to));
+}
+
+/* Screenshots framed like the site's. */
+.content img {
+  border: 1px solid var(--perseid-line);
+  border-radius: .6rem;
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / .3);
 }
