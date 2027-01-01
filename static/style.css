@@ -248,8 +248,10 @@ time,
 }
 
 /* The comparison table: products across the top, features down the side. */
+/* Wider than the text column, so every row fits on one line on a laptop. */
 section.matrix {
-  margin: 4rem 0;
+  width: min(72rem, calc(100vw - 3rem));
+  margin: 4rem 0 4rem calc(50% - min(36rem, 50vw - 1.5rem));
 }
 
 div.matrix {
@@ -290,6 +292,12 @@ div.matrix {
 .matrix .part {
   color: var(--muted);
   font-size: .85rem;
+}
+
+/* Cells stay on one line; a narrow screen scrolls the table instead. */
+.matrix th,
+.matrix td {
+  white-space: nowrap;
 }
 
 .matrix-note {
@@ -455,4 +463,17 @@ div.matrix {
 
 .versions {
   margin: 2rem auto;
+}
+
+/* On a phone the feature names wrap and stay put while the products scroll past. */
+@media (max-width: 40rem) {
+  .matrix th:first-child,
+  .matrix td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8rem;
+    background: rgb(255 255 255);
+    white-space: normal;
+  }
 }
