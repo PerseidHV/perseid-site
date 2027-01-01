@@ -1,4 +1,4 @@
-base_url = "https://perseid.pages.dev"
+base_url = "https://perseidhv.org"
 title = "Perseid"
 description = "Virtual machines and containers for the home lab, on the Linux you already run."
 default_language = "en"

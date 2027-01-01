@@ -1,6 +1,6 @@
 # perseid-site
 
-The Perseid website, served by Cloudflare Pages at <https://perseid.pages.dev>:
+The Perseid website, <https://perseidhv.org>, served by Cloudflare Pages:
 the product pages, the blog, the release notes, and the user guide and API
 reference of every release.
 
