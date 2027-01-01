@@ -1,7 +1,8 @@
 name: site
 
-# A pull request builds the site and checks its links. A push to main builds it and deploys it to Cloudflare Pages as the
-# live site. Run by hand on another branch, it deploys a preview of that branch.
+# Every run builds the site and checks its links, then deploys it to Cloudflare Pages. A push to main is the live site.
+# A pull request from this repository, or a run by hand on another branch, is a preview at
+# https://<branch>.perseid.pages.dev, updated on each push. A pull request from a fork gets no secrets, so it only builds.
 on:
   pull_request:
   push:
@@ -25,9 +26,9 @@ jobs:
       - name: Build
         run: just build
       - name: Deploy
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          BRANCH: ${{ github.ref_name }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: just deploy "$BRANCH"

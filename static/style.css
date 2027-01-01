@@ -13,6 +13,8 @@
 
 body {
   margin: 0;
+  /* The dark bands of the front page reach past the content width. */
+  overflow-x: clip;
   color: var(--text);
   font: 17px/1.6 system-ui, sans-serif;
 }
@@ -56,6 +58,12 @@ a {
   text-align: center;
 }
 
+.hero p {
+  max-width: 38rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .hero h1 {
   margin: .5rem 0;
   font-size: clamp(2rem, 5vw, 3rem);
@@ -63,6 +71,7 @@ a {
 
 .button {
   display: inline-block;
+  vertical-align: middle;
   margin: .25rem;
   padding: .6rem 1.2rem;
   border-radius: .5rem;
@@ -70,6 +79,31 @@ a {
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
+}
+
+.button.soon {
+  position: relative;
+  background: rgb(71 85 105);
+  color: rgb(203 213 225);
+  cursor: not-allowed;
+}
+
+/* A tilted tag across the top right corner of the disabled Download button. */
+.ribbon {
+  position: absolute;
+  top: -.55rem;
+  right: -1.4rem;
+  padding: .1rem .5rem;
+  border-radius: .2rem;
+  transform: rotate(14deg);
+  background: rgb(251 191 36);
+  box-shadow: 0 2px 6px rgb(0 0 0 / .4);
+  color: var(--night);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .button.secondary {
@@ -126,8 +160,37 @@ main {
   font-size: 1.1rem;
 }
 
-.features-title {
-  margin-top: 5rem;
+.compare,
+.rust {
+  margin: 5rem -100vmax;
+  padding: 3rem 100vmax;
+  background: var(--night);
+  color: rgb(224 242 254);
+}
+
+.compare h3 {
+  color: var(--accent-from);
+}
+
+.compare p,
+.rust p {
+  color: rgb(186 209 226);
+}
+
+main > h2,
+.compare h2,
+.rust h2 {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.compare h2,
+.rust h2 {
+  margin-top: 0;
+}
+
+.rust {
+  margin-bottom: -2rem;
   text-align: center;
 }
 
@@ -194,4 +257,54 @@ time,
   color: var(--muted);
   font-size: .9rem;
   text-align: center;
+}
+
+/* The comparison table: products across the top, features down the side. */
+section.matrix {
+  margin: 4rem 0;
+}
+
+div.matrix {
+  overflow-x: auto;
+}
+
+.matrix table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix th,
+.matrix td {
+  padding: .6rem .75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.matrix th:first-child,
+.matrix td:first-child {
+  text-align: left;
+}
+
+.matrix thead th:nth-child(2),
+.matrix td:nth-child(2) {
+  background: rgb(240 249 255);
+  font-weight: 600;
+}
+
+.matrix .yes {
+  color: rgb(5 150 105);
+}
+
+.matrix .no {
+  color: rgb(148 163 184);
+}
+
+.matrix .part {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.matrix-note {
+  color: var(--muted);
+  font-size: .85rem;
 }
