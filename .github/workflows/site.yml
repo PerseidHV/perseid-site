@@ -48,8 +48,8 @@ jobs:
         run: |
           just deploy "$BRANCH" 2>&1 | tee "$RUNNER_TEMP/deploy.log"
           # wrangler prints the branch's address ("Deployment alias URL") and this deployment's own address.
-          echo "alias=$(grep -o 'alias URL: https://[^ ]*' "$RUNNER_TEMP/deploy.log" | cut -d' ' -f3 | tail -1)" >> "$GITHUB_OUTPUT"
-          echo "unique=$(grep -o 'Take a peek over at https://[^ ]*' "$RUNNER_TEMP/deploy.log" | cut -d' ' -f5 | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "alias=$(grep 'alias URL:' "$RUNNER_TEMP/deploy.log" | grep -o 'https://[^ ]*' | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "unique=$(grep 'Take a peek' "$RUNNER_TEMP/deploy.log" | grep -o 'https://[^ ]*' | tail -1)" >> "$GITHUB_OUTPUT"
       # One comment per pull request, edited on each push so it always links the latest preview.
       - name: Comment the preview link
         if: github.event_name == 'pull_request' && steps.deploy.outputs.alias != ''
