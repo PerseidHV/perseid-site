@@ -208,28 +208,10 @@ main > h2,
   break-inside: avoid;
 }
 
-.listing {
-  padding: 0;
-  list-style: none;
-}
-
-.listing li {
-  padding: .75rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.listing p {
-  margin: .25rem 0 0;
-}
-
 time,
 .meta {
   color: var(--muted);
   font-size: .9rem;
-}
-
-.listing time {
-  margin-left: .5rem;
 }
 
 .versions {
@@ -309,12 +291,162 @@ div.matrix {
   font-size: .85rem;
 }
 
-/* Screenshots in a blog post or a release note. */
-article img {
+/* The title band of every page but the front page: the hero's starfield, shorter. */
+.page-band {
+  padding: 3.5rem 1.5rem 3rem;
+  background: url('starfield.svg') center / cover, var(--night);
+  color: rgb(224 242 254);
+  text-align: center;
+}
+
+.page-band h1 {
+  max-width: 44rem;
+  margin: .25rem auto;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.page-band p {
+  max-width: 38rem;
+  margin: .75rem auto 0;
+  color: rgb(186 209 226);
+  font-size: 1.1rem;
+}
+
+.page-band time {
+  color: var(--accent-from);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* A column narrow enough to read, for posts, release notes and plain pages. */
+.prose {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.prose:empty {
+  display: none;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  line-height: 1.25;
+}
+
+.prose h2::before {
+  content: '';
   display: block;
-  max-width: 100%;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: .6rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
+}
+
+.prose > p:first-child {
+  font-size: 1.15rem;
+}
+
+.prose li {
+  margin: .35rem 0;
+}
+
+/* Screenshots reach a little past the text, like the front page's. */
+.prose img {
+  display: block;
+  width: calc(100% + 6rem);
+  max-width: calc(100vw - 3rem);
   height: auto;
-  margin: 1.5rem 0;
+  margin: 2rem -3rem;
   border: 1px solid var(--line);
-  border-radius: .5rem;
+  border-radius: .6rem;
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / .3);
+}
+
+@media (max-width: 52rem) {
+  .prose img {
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+}
+
+/* The list of posts on the blog and release notes pages. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.cards a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / .3);
+}
+
+.cards img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.card-body strong {
+  font-size: 1.2rem;
+}
+
+.card-body span {
+  color: var(--muted);
+}
+
+/* The cards on the Download page. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  max-width: 52rem;
+  margin: 2.5rem auto 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent-to);
+  border-radius: .6rem;
+}
+
+.steps span {
+  color: var(--muted);
+}
+
+.versions {
+  margin: 2rem auto;
 }

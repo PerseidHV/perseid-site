@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block hero %}
+<header class="page-band">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.description }}</p>
+  <p>
+    <span class="button soon" aria-disabled="true" title="Coming soon">Download 2027.1.0<span class="ribbon" aria-hidden="true">Coming soon</span></span>
+  </p>
+</header>
+{% endblock %}
+{% block content %}
+{# shortcut: nothing to download until the first release; then add the apt steps and link the button. #}
+<div class="prose">
+  <p>Perseid installs as two packages from an apt repository, which is published
+  with the first release. Until then, the <a href="/docs/latest/guide/install.html">installation
+  guide</a> shows every step, and the <a href="/releases/">release notes</a> will say
+  when it ships.</p>
+</div>
+<ul class="steps">
+  <li><strong>On your own Linux</strong><span>Installs as packages on Ubuntu 26.04 LTS. You keep your kernel and your update schedule.</span></li>
+  <li><strong>Free and open source</strong><span>Licensed under the AGPL&#8209;3.0. There is no subscription to buy.</span></li>
+  <li><strong>One server or many</strong><span>Your first server gets both packages. Each one you add later gets only the agent and pairs with a code.</span></li>
+</ul>
+{% endblock %}

@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block hero %}
+<header class="page-band">
+  <h1>{{ section.title }}</h1>
+</header>
+{% endblock %}
 {% block content %}
 {# build/versions.json is written by `just versions-file` before Zola runs, newest first. #}
 {% set versions = load_data(path="build/versions.json") %}
-<h1>{{ section.title }}</h1>
-{{ section.content | safe }}
+<div class="prose">{{ section.content | safe }}</div>
 <table class="versions">
   <thead><tr><th>Version</th><th>User guide</th><th>API reference</th></tr></thead>
   <tbody>

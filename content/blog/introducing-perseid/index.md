@@ -2,6 +2,9 @@
 title = "Introducing Perseid"
 date = 2027-01-01
 description = "A free, open-source hypervisor that runs virtual machines and Docker Compose stacks side by side, on one server or many."
+
+[extra]
+image = "overview.png"
 +++
 
 Perseid is a new hypervisor for home labs, small offices and small businesses.
