@@ -14,9 +14,10 @@ on:
   schedule:
     - cron: "30 5 * * *"
 
-# The job only reads the repository; deploying uses the Cloudflare token.
+# The job reads the repository and comments a pull request's preview link; deploying uses the Cloudflare token.
 permissions:
   contents: read
+  pull-requests: write
 
 # A newer run of the same ref replaces the older one: its commit contains the older one's.
 concurrency:
@@ -37,9 +38,30 @@ jobs:
           FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
         run: just build
       - name: Deploy
+        id: deploy
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
-        run: just deploy "$BRANCH"
+        run: |
+          just deploy "$BRANCH" 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+          # wrangler prints the branch's address ("Deployment alias URL") and this deployment's own address.
+          echo "alias=$(grep -o 'alias URL: https://[^ ]*' "$RUNNER_TEMP/deploy.log" | cut -d' ' -f3 | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "unique=$(grep -o 'Take a peek over at https://[^ ]*' "$RUNNER_TEMP/deploy.log" | cut -d' ' -f5 | tail -1)" >> "$GITHUB_OUTPUT"
+      # One comment per pull request, edited on each push so it always links the latest preview.
+      - name: Comment the preview link
+        if: github.event_name == 'pull_request' && steps.deploy.outputs.alias != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          ALIAS: ${{ steps.deploy.outputs.alias }}
+          UNIQUE: ${{ steps.deploy.outputs.unique }}
+        run: |
+          body="**Preview:** $ALIAS
+
+          This commit (\`${SHA:0:7}\`): $UNIQUE"
+          gh pr comment "$PR" --edit-last --create-if-none --body "$body"
